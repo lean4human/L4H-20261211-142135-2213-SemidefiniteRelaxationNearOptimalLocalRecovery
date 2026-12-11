@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a single constant $C\\ge 1$ such that, for every instance below and every regularizer $f_{\\tilde c,\\tilde d}$ selected by an optimal solution of the semidefinite program, the following inequality holds?",
+      "id": "uniform-factor",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ factor : ℝ, 1 ≤ factor ∧\n    ∀ n m k : ℕ,\n      let H := EuclideanSpace ℝ (Fin n)\n      let Y := EuclideanSpace ℝ (Fin m)\n      let Z := EuclideanSpace ℝ (Fin k)\n      ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n        (y : Y) (ε : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H$ and $Z$ be finite-dimensional real Hilbert spaces. Let $P:H\\to H$, $\\Lambda:H\\to\\mathbb R^m$ and $Q:H\\to Z$ be linear maps with $\\ker P\\cap\\ker\\Lambda=\\{0\\}$. Take $\\varepsilon>0$ and $y\\in\\mathbb R^m$ for which the consistency set",
+      "id": "spaces-maps-and-data",
+      "lean_fragment": "    ∀ n m k : ℕ,\n      let H := EuclideanSpace ℝ (Fin n)\n      let Y := EuclideanSpace ℝ (Fin m)\n      let Z := EuclideanSpace ℝ (Fin k)\n      ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n        (y : Y) (ε : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H$ and $Z$ be finite-dimensional real Hilbert spaces. Let $P:H\\to H$, $\\Lambda:H\\to\\mathbb R^m$ and $Q:H\\to Z$ be linear maps with $\\ker P\\cap\\ker\\Lambda=\\{0\\}$. Take $\\varepsilon>0$ and $y\\in\\mathbb R^m$ for which the consistency set\n$$\nF_y=\\{f\\in H:\\ \\|Pf\\|_H\\le\\varepsilon,\\quad \\|y-\\Lambda f\\|_2\\le\\varepsilon\\}\n$$\nis nonempty. The common-kernel condition makes this set bounded. Use the Hilbert norms and their adjoints throughout.",
+      "id": "consistency-and-common-kernel",
+      "lean_fragment": "      ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n        (y : Y) (ε : ℝ),\n        let feasible : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n        let penalty (c d : ℝ) (f : H) : ℝ :=\n          c * ‖P f‖ ^ 2 + d * ‖y - Λ f‖ ^ 2\n        let admissible (c d t : ℝ) : Prop :=\n          0 ≤ c ∧ 0 ≤ d ∧\n            (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧\n            (∀ (h : H) (s : ℝ),\n              0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n                (t - d * ‖y‖ ^ 2) * s ^ 2)\n        let objective (c d t : ℝ) : ℝ := c * ε ^ 2 + d * ε ^ 2 - d * ‖y‖ ^ 2 + t\n        0 < ε → feasible.Nonempty →\n        (∀ h : H, P h = 0 → Λ h = 0 → h = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The semidefinite program in Theorem Two specializes to\n\n$$\n\\begin{aligned}\n\\text{minimize}_{c,d\\ge0,\\ t\\in\\mathbb R}\\quad\n & c\\varepsilon^2+d\\varepsilon^2-d\\|y\\|_2^2+t\\\\\n\\text{subject to}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\\n & \\begin{pmatrix}\n       cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n       (d\\Lambda^*y)^* & t\n   \\end{pmatrix}\\succeq 0 .\n\\end{aligned}\n$$",
+      "id": "semidefinite-objective-and-minimizers",
+      "lean_fragment": "        let admissible (c d t : ℝ) : Prop :=\n          0 ≤ c ∧ 0 ≤ d ∧\n            (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧\n            (∀ (h : H) (s : ℝ),\n              0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n                (t - d * ‖y‖ ^ 2) * s ^ 2)\n        let objective (c d t : ℝ) : ℝ := c * ε ^ 2 + d * ε ^ 2 - d * ‖y‖ ^ 2 + t\n        0 < ε → feasible.Nonempty →\n        (∀ h : H, P h = 0 → Λ h = 0 → h = 0) →\n        ∀ (c d t : ℝ) (u : H),\n          admissible c d t →\n          (∀ c' d' t' : ℝ, admissible c' d' t' →\n            objective c d t ≤ objective c' d' t') →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\text{minimize}_{c,d\\ge0,\\ t\\in\\mathbb R}\\quad\n & c\\varepsilon^2+d\\varepsilon^2-d\\|y\\|_2^2+t\\\\\n\\text{subject to}\\quad\n & cP^*P+d\\Lambda^*\\Lambda\\succeq Q^*Q,\\\\",
+      "id": "first-semidefinite-constraint",
+      "lean_fragment": "        let admissible (c d t : ℝ) : Prop :=\n          0 ≤ c ∧ 0 ≤ d ∧\n            (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " & \\begin{pmatrix}\n       cP^*P+d\\Lambda^*\\Lambda & d\\Lambda^*y\\\\\n       (d\\Lambda^*y)^* & t\n   \\end{pmatrix}\\succeq 0 .",
+      "id": "block-semidefinite-constraint",
+      "lean_fragment": "            (∀ (h : H) (s : ℝ),\n              0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n                (t - d * ‖y‖ ^ 2) * s ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an optimal triple $(\\tilde c,\\tilde d,\\tilde t)$, the selected regularizer is any point satisfying\n\n$$\nf_{\\tilde c,\\tilde d}\\in\n\\operatorname*{arg\\,min}_{g\\in H}\n\\left(\\tilde c\\|Pg\\|_H^2+\\tilde d\\|y-\\Lambda g\\|_2^2\\right).\n$$\n\nThe comparison concerns the actual local worst-case error at data $y$ whenever an exact optimal triple is available.",
+      "id": "regularizer-and-attainment",
+      "lean_fragment": "        let penalty (c d : ℝ) (f : H) : ℝ :=\n          c * ‖P f‖ ^ 2 + d * ‖y - Λ f‖ ^ 2\n        let admissible (c d t : ℝ) : Prop :=\n          0 ≤ c ∧ 0 ≤ d ∧\n            (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧\n            (∀ (h : H) (s : ℝ),\n              0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n                (t - d * ‖y‖ ^ 2) * s ^ 2)\n        let objective (c d t : ℝ) : ℝ := c * ε ^ 2 + d * ε ^ 2 - d * ‖y‖ ^ 2 + t\n        0 < ε → feasible.Nonempty →\n        (∀ h : H, P h = 0 → Λ h = 0 → h = 0) →\n        ∀ (c d t : ℝ) (u : H),\n          admissible c d t →\n          (∀ c' d' t' : ℝ, admissible c' d' t' →\n            objective c d t ≤ objective c' d' t') →\n          (∀ g : H, penalty c d u ≤ penalty c d g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single constant $C\\ge 1$ such that, for every instance below and every regularizer $f_{\\tilde c,\\tilde d}$ selected by an optimal solution of the semidefinite program, the following inequality holds?\n\n$$\n\\sup_{f\\in F_y}\\bigl\\|Qf-Qf_{\\tilde c,\\tilde d}\\bigr\\|_Z\n\\le C \\inf_{z\\in Z}\\sup_{f\\in F_y}\\bigl\\|Qf-z\\bigr\\|_Z\n$$",
+      "id": "local-error-comparison",
+      "lean_fragment": "        ∀ (c d t : ℝ) (u : H),\n          admissible c d t →\n          (∀ c' d' t' : ℝ, admissible c' d' t' →\n            objective c d t ≤ objective c' d' t') →\n          (∀ g : H, penalty c d u ≤ penalty c d g) →\n          ∀ (z : Z) (r : ℝ), 0 ≤ r →\n            (∀ f ∈ feasible, ‖Q f - z‖ ≤ r) →\n            ∀ f ∈ feasible, ‖Q f - Q u‖ ≤ factor * r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b210c978883857f2bf1f16336e8244b53414144e",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the fourth question for arbitrary real linear maps in finite-dimensional Hilbert spaces with a common positive tolerance. It spells out the relaxation and tests every exactly optimal triple and every associated weighted least-squares minimizer.",
+      "credit": "Simon Foucart and Chunyang Liao posed the fourth question in their October 2023 preprint, published as a book chapter in 2024. In that question they credit earlier work with N. Veldt, cited as Reference Sixteen, for near-optimality with a suitably chosen regularization parameter.",
+      "motivation": "When two error bounds leave several signals consistent with the observed data, a recovery estimate is judged by its largest error on that set. The question asks whether the semidefinite choice of regularizer keeps this error within one multiplicative factor of the best possible local error.",
+      "statement": "Does there exist a single constant $C\\ge 1$ such that, for every instance below and every regularizer $f_{\\tilde c,\\tilde d}$ selected by an optimal solution of the semidefinite program, the following inequality holds?\n\n$$\n\\sup_{f\\in F_y}\\bigl\\|Qf-Qf_{\\tilde c,\\tilde d}\\bigr\\|_Z\n\\le C \\inf_{z\\in Z}\\sup_{f\\in F_y}\\bigl\\|Qf-z\\bigr\\|_Z\n$$",
+      "title": "Does semidefinite relaxation give uniformly near-optimal local recovery?"
+    },
+    "zh": {
+      "contribution": "本登记将原文第四问表述为有限维实希尔伯特空间上的统一误差保证，保留一般实线性映射和共同的正容差。题面给出半定规划，并覆盖每个实际取得的最优三元组及其对应的每个加权最小二乘解。",
+      "credit": "Simon Foucart 和 Chunyang Liao 在二〇二三年十月的预印本中提出第四问，论文于二〇二四年作为书章发表。两位作者在第四问中将适当选取正则参数时的近最优性结果归功于他们与 N. Veldt 合作的文献十六。",
+      "motivation": "同一组观测数据可能对应多个满足误差约束的信号，因此以相容集上的最大误差衡量恢复效果。本题询问半定松弛选出的正则解能否始终用同一个乘法因子逼近最优局部误差。",
+      "statement": "是否存在一个统一常数 $C\\ge 1$，使得对下述每个实例，由半定规划任一最优解选出的每个正则解 $f_{\\tilde c,\\tilde d}$ 均满足下列不等式？\n\n$$\n\\sup_{f\\in F_y}\\bigl\\|Qf-Qf_{\\tilde c,\\tilde d}\\bigr\\|_Z\n\\le C \\inf_{z\\in Z}\\sup_{f\\in F_y}\\bigl\\|Qf-z\\bigr\\|_Z\n$$",
+      "title": "半定松弛能否保证局部恢复误差一致近最优？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142135-2213-SemidefiniteRelaxationNearOptimalLocalRecovery",
+  "review_scope": {
+    "boundary_cases": "The program admits zero weights and the comparison admits a zero optimal radius. The target imposes a positive tolerance as in Equations Six and Seven and treats unattained semidefinite infima as outside the domain of exactly optimal triples.",
+    "correspondence": {
+      "conclusion": "A single real factor of at least one bounds the actual local worst-case error at every selected recovery image by that factor times the best local error for the same data.",
+      "correspondence": "The two positive semidefinite inequalities are tested by real quadratic forms. The infimum over centers of the worst-case distance is represented by comparison with every nonnegative covering radius at every center.",
+      "definitions": "Equation Twenty-Five supplies the two equal norm bounds defining the consistency set. Equations Twelve and Fourteen supply the semidefinite objective, the two matrix constraints, and the weighted least-squares minimizer.",
+      "hypotheses": "The formulation uses finite-dimensional real Hilbert spaces, arbitrary real linear maps, a positive common tolerance, compatible data, and the zero common kernel required by the relaxation. The guarantee applies whenever the relaxation attains its optimum.",
+      "reviewer": "site-review-4eXzq89ut6ROKGL_fa3-bPk9VUxg9lI3nelOQ_Mx9yE",
+      "scope": "This is the separately numbered fourth question. The guarantee concerns exact relaxation outputs for which a minimizing triple exists. The frozen formulation reads the source constant uniformly and makes the choice of optimizer and regularizer arbitrary.",
+      "source_statement": "In Section Five, Question Four asks whether the near-minimal local worst-case error bound also holds for the regularizer selected by the semidefinite relaxation of Theorem Two."
+    },
+    "dependencies": "The source is the first arXiv version, with the question on page fourteen, the common tolerance on page thirteen, and the relaxation and regularizer on pages six and seven. The target imports Mathlib for Euclidean spaces, norms, and linear maps.",
+    "domains": "Arbitrary natural dimensions represent all finite-dimensional real Hilbert spaces up to linear isometry. The data space carries the Euclidean two-norm, and all map coefficients, weights, scalar variables, and radii are real.",
+    "nonvacuity": "For one-dimensional identity maps, zero data, and unit tolerance, weights one and zero with scalar block zero are an optimal triple. Their regularizer is zero, and the consistency set is the nontrivial interval from minus one to one.",
+    "preparer": "site-publication-b210c978883857f2bf1f16336e8244b53414144e",
+    "reviewer": "site-review-4eXzq89ut6ROKGL_fa3-bPk9VUxg9lI3nelOQ_Mx9yE",
+    "source_sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d",
+    "target_digest": "a49ff41a4ff597b5f7ad926f2a5bdf66e3606e32bebbd3bc20f808ae2b3c44a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Foucart",
+      "Chunyang Liao"
+    ],
+    "locator": "Section Five, Question Four, page fourteen of the first arXiv version. Theorem Two and Equations Twelve and Fourteen are on pages six and seven. Equation Twenty-Five is on page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Foucart and Liao pose the relaxation question. They credit their earlier joint work with N. Veldt for a near-optimality result concerning a suitable regularization parameter.",
+    "revision": "b210c978883857f2bf1f16336e8244b53414144e",
+    "sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d"
+  },
+  "source_digest": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d",
+  "sources": {
+    "README.md": {
+      "sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ factor : ℝ, 1 ≤ factor ∧\n    ∀ n m k : ℕ,\n      let H := EuclideanSpace ℝ (Fin n)\n      let Y := EuclideanSpace ℝ (Fin m)\n      let Z := EuclideanSpace ℝ (Fin k)\n      ∀ (P : H →ₗ[ℝ] H) (Λ : H →ₗ[ℝ] Y) (Q : H →ₗ[ℝ] Z)\n        (y : Y) (ε : ℝ),\n        let feasible : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n        let penalty (c d : ℝ) (f : H) : ℝ :=\n          c * ‖P f‖ ^ 2 + d * ‖y - Λ f‖ ^ 2\n        let admissible (c d t : ℝ) : Prop :=\n          0 ≤ c ∧ 0 ≤ d ∧\n            (∀ h : H, ‖Q h‖ ^ 2 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h‖ ^ 2) ∧\n            (∀ (h : H) (s : ℝ),\n              0 ≤ c * ‖P h‖ ^ 2 + d * ‖Λ h + s • y‖ ^ 2 +\n                (t - d * ‖y‖ ^ 2) * s ^ 2)\n        let objective (c d t : ℝ) : ℝ := c * ε ^ 2 + d * ε ^ 2 - d * ‖y‖ ^ 2 + t\n        0 < ε → feasible.Nonempty →\n        (∀ h : H, P h = 0 → Λ h = 0 → h = 0) →\n        ∀ (c d t : ℝ) (u : H),\n          admissible c d t →\n          (∀ c' d' t' : ℝ, admissible c' d' t' →\n            objective c d t ≤ objective c' d' t') →\n          (∀ g : H, penalty c d u ≤ penalty c d g) →\n          ∀ (z : Z) (r : ℝ), 0 ≤ r →\n            (∀ f ∈ feasible, ‖Q f - z‖ ≤ r) →\n            ∀ f ∈ feasible, ‖Q f - Q u‖ ≤ factor * r\n",
+    "state": "preparing",
+    "target_digest": "a49ff41a4ff597b5f7ad926f2a5bdf66e3606e32bebbd3bc20f808ae2b3c44a5"
+  },
+  "target_id": "proposition"
+}

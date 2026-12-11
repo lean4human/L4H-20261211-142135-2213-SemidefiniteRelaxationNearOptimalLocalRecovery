@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A factor of one is allowed, and any larger universal factor is also allowed. The claim does not require an optimal choice of factor.",
+      "clause": "uniform-factor",
+      "conclusion": "The positive proposition asks for a uniform multiplicative bound for the real relaxation-selected recovery image, in the direction displayed by the source.",
+      "definitions": "The factor is a multiplier of the best local worst-case error at the same observed datum. Its Lean binder encloses the full instance and comparison.",
+      "dependencies": "The constant at least one appears in the displayed comparison on page fourteen and its following sentence. The last sentence substitutes the relaxation regularizer.",
+      "hypotheses": "The instances and optimizer choices quantified after the factor satisfy the explicit compatibility, common-kernel, and optimality hypotheses below.",
+      "nonvacuity": "The order of the binders requires the same finite constant for every attained instance, including the identity-map example with positive local radius.",
+      "quantifiers": "One real factor of at least one is chosen before the dimensions, maps, observations, tolerance, optimal triples, and weighted minimizers.",
+      "scope_and_credit": "Foucart and Liao separately numbered this near-optimality question as Question Four. Its guarantee is directed at the semidefinite choice of weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All finite dimensions are supported, including zero, and the setup permits singular linear maps subject to the later common-kernel assumption.",
+      "clause": "spaces-maps-and-data",
+      "conclusion": "The model map acts within the signal space, the observation map lands in the data space, and the quantity map lands in the recovery space, as in the frozen prose.",
+      "definitions": "The three Euclidean spaces represent the signal, data, and quantity-of-interest spaces. Finite-dimensional linear isometries preserve all norms and transport the maps.",
+      "dependencies": "Section Two specifies the Hilbert framework and Euclidean observational data. Theorem Two supplies a general finite-dimensional linear quantity of interest.",
+      "hypotheses": "The real scalar field reflects the article’s focus, and the arbitrary linear quantity of interest is inherited from Theorem Two.",
+      "nonvacuity": "Finite-dimensional Hilbert-space instances exist with all three dimensions equal to one, so these quantifiers include ordinary recovery problems.",
+      "quantifiers": "Three arbitrary natural dimensions are chosen universally, followed by all real linear maps between the indicated spaces and all data and tolerance values.",
+      "scope_and_credit": "The fourth question uses the real Hilbert setting of Foucart and Liao and retains arbitrary linear model and observation maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weak inequalities retain boundary data and singleton consistency sets. The tolerance is positive, in keeping with the underlying model and uncertainty definitions.",
+      "clause": "consistency-and-common-kernel",
+      "conclusion": "The joint model and observation map is injective, so its norm controls the signal norm in finite dimensions. The tolerance bounds and fixed datum thus bound the nonempty consistency set.",
+      "definitions": "The consistency set encodes both weak norm inequalities with the same tolerance. The common-kernel test says that simultaneous vanishing of the two linear maps forces the input to vanish.",
+      "dependencies": "Equations Six and Seven give positive tolerances. Equation Twenty-Five specializes the two bounds equally, and Theorem Two specifies the common kernel with the uncertainty map set to the identity here.",
+      "hypotheses": "Positive tolerance, compatible data, and trivial common kernel appear as separate antecedents. Compatibility means the existence of a signal satisfying both weak bounds.",
+      "nonvacuity": "A zero datum and identity maps at unit tolerance yield a closed unit interval in one dimension, with both endpoints included.",
+      "quantifiers": "The constraints restrict each datum and positive tolerance. The common-kernel implication is required for every vector in the signal space.",
+      "scope_and_credit": "These are the conditions of the authors’ relaxation specialized to the sets used in their open questions. The formulation allows arbitrary linear maps within that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are included by the two weak inequalities, and the scalar block is real with its admissibility determined by the block matrix test.",
+      "clause": "semidefinite-objective-and-minimizers",
+      "conclusion": "The inequality comparing the chosen objective with every feasible objective encodes minimization. It selects exact optimizing triples and includes ties.",
+      "definitions": "The objective adds two equally scaled squared tolerance terms and the scalar block, and subtracts the observation weight times the squared norm of the datum.",
+      "dependencies": "Equation Twelve in Theorem Two specializes by taking the model map to be the stated endomorphism, the uncertainty map to be the identity, and the two positive bounds equal.",
+      "hypotheses": "The optimization requires nonnegative weights and both matrix inequalities of Equation Twelve before objective minimality is tested.",
+      "nonvacuity": "With unit tolerance, identity maps, and zero data, semidefinite admissibility requires the weights to sum to at least one and the scalar block to be nonnegative. The triple with model weight one and other coordinates zero attains cost one.",
+      "quantifiers": "The program uses nonnegative real weights and a real scalar block. The target tests each admissible triple whose objective is minimal against all admissible real triples.",
+      "scope_and_credit": "The authors define the selection using a minimizing triple of their relaxation. The target asks about the recovery error whenever exact such choices exist.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes the zero signal and allows the domination to be attained as equality. Either semidefinite weight can vanish.",
+      "clause": "first-semidefinite-constraint",
+      "conclusion": "The first matrix inequality in Equation Twelve is equivalent to the first universally quantified quadratic inequality in the admissibility definition.",
+      "definitions": "The adjoint products give squared norms upon evaluating their quadratic forms. The positive semidefinite order consequently becomes the displayed pointwise squared-norm domination.",
+      "dependencies": "Equation Twelve supplies the matrix inequality, and the first part of the authors’ justification of the semidefinite program identifies it with the quadratic-form test.",
+      "hypotheses": "The two weights are nonnegative, and the three maps and their adjoints are defined using the real Hilbert inner products.",
+      "nonvacuity": "With unit model weight and identity model and quantity maps, the first constraint is exactly attained at every signal, so equality is represented.",
+      "quantifiers": "For every signal vector, its squared image norm under the quantity map is bounded by the two weighted squared norms.",
+      "scope_and_credit": "The condition concerns admissible semidefinite weights from Foucart and Liao’s construction and retains the arbitrary linear quantity of interest.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar may be zero, positive, or negative, and the test covers singular blocks. Setting the signal vector to zero requires a nonnegative scalar block.",
+      "clause": "block-semidefinite-constraint",
+      "conclusion": "Nonnegativity of the Lean expression for all pairs therefore imposes the same positive semidefinite block constraint, including its positive off-diagonal sign.",
+      "definitions": "Expanding the squared norm of the observation image plus the scalar times the datum gives the positive cross term and a datum norm square. The scalar correction cancels that datum square, leaving the scalar block times the scalar squared.",
+      "dependencies": "The second constraint of Equation Twelve gives the block matrix. The correspondence follows by expanding the real Hilbert norm in the exact Lean fragment.",
+      "hypotheses": "The off-diagonal block is the observation weight times the adjoint applied to the datum, and its adjoint is the lower-left block, as in Equation Twelve.",
+      "nonvacuity": "At zero data and a nonnegative scalar block the constraint reduces to a sum of nonnegative square terms, allowing the identity-map minimizing example.",
+      "quantifiers": "The block form is tested on every pair consisting of a signal vector and a real scalar, which is the whole product space for the block matrix.",
+      "scope_and_credit": "This is the second constraint in the authors’ relaxation. The use of quadratic forms preserves the original matrix condition under the Euclidean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero weights penalty minimizers may be nonunique. For fixed admissible weights their differences lie in the null space of the weighted quadratic form, so the first matrix condition gives the same quantity image for all of them.",
+      "clause": "regularizer-and-attainment",
+      "conclusion": "The chosen signal belongs to the argmin in Equation Fourteen, and its quantity image supplies the recovery value whose actual error is assessed.",
+      "definitions": "The weighted least-squares penalty is the sum of the squared model norm and squared residual norm multiplied by their respective optimizing weights.",
+      "dependencies": "Theorem Two and Equation Twelve define the optimizing weights, and Equation Fourteen defines the regularizer. Question Four explicitly names this relaxation-selected regularizer.",
+      "hypotheses": "The comparison assumes feasibility and minimal objective for the chosen triple and global minimality of its regularizer over the entire signal space.",
+      "nonvacuity": "The penalty is a squared distance to a finite-dimensional linear range after weight scaling, so it attains a minimum for every fixed admissible triple.",
+      "quantifiers": "For every admissible exactly optimal triple, every chosen signal whose penalty is at most the penalty of each competing signal is included.",
+      "scope_and_credit": "The source invokes the output defined by an optimal triple. The frozen target spells out exact attainment as the domain of this output and quantifies all available selections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero covering radius is allowed and forces zero actual recovery error in the conclusion. Attainment of the infimum is unnecessary for this encoding.",
+      "clause": "local-error-comparison",
+      "conclusion": "Taking suprema of the pointwise bound and then the infimum over enclosing radii gives the displayed inequality. Conversely that inequality bounds each individual error by the scaled radius of any covering ball.",
+      "definitions": "A center and enclosing radius are represented by requiring all consistent quantity images to be within that radius. The infimum over such radii is the best local error for the same datum.",
+      "dependencies": "The localized error and best center are introduced on pages three and four. The comparison is the one in Question Four on page fourteen with the regularizer substituted as the authors request.",
+      "hypotheses": "The consistent image is nonempty and bounded, so each center has a finite nonnegative worst-case radius. The positive multiplier preserves order in passing to the infimum.",
+      "nonvacuity": "A bounded nonempty image has covering balls, for instance a ball of sufficiently large finite radius centered at zero.",
+      "quantifiers": "For each selected optimal output and each center and nonnegative enclosing radius, every consistent signal must meet the scaled error bound.",
+      "scope_and_credit": "The question compares the actual recovery error with the optimal local radius. The semidefinite value belongs to the construction of the chosen output and is absent from the comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9457816af082fb30bc7d03f8ec8e5d4984a236bef5e7c4ce23c32a12ef82f6f",
+  "repository": "lean4human/L4H-20261211-142135-2213-SemidefiniteRelaxationNearOptimalLocalRecovery",
+  "reviewer_operation": "site-review-4eXzq89ut6ROKGL_fa3-bPk9VUxg9lI3nelOQ_Mx9yE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit follows the fourth question on page fourteen, including the sentence substituting the relaxation-selected regularizer, back to Equation Twenty-Five and to Theorem Two with Equations Twelve and Fourteen. The frozen anchors cover the global factor, finite-dimensional real domains and maps, both consistency inequalities, positive tolerance, nonempty data and common kernel, the objective and both semidefinite constraints, exact optimization and penalty minimization, and the comparison of actual and best local error. The covering-radius formulation gives both directions of the correspondence with the displayed infimum.",
+  "source_digest": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d",
+  "target_id": "proposition"
+}
