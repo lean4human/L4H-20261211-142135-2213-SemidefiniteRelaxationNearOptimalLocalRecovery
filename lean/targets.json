@@ -24,6 +24,30 @@
           "value": "询问半定松弛估计在给定数据下的实际局部最坏误差，是否总能由同一数据下的最优局部误差乘以一个统一常数控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The program admits zero weights and the comparison admits a zero optimal radius. The target imposes a positive tolerance as in Equations Six and Seven and treats unattained semidefinite infima as outside the domain of exactly optimal triples.",
+        "correspondence": {
+          "conclusion": "A single real factor of at least one bounds the actual local worst-case error at every selected recovery image by that factor times the best local error for the same data.",
+          "correspondence": "The two positive semidefinite inequalities are tested by real quadratic forms. The infimum over centers of the worst-case distance is represented by comparison with every nonnegative covering radius at every center.",
+          "definitions": "Equation Twenty-Five supplies the two equal norm bounds defining the consistency set. Equations Twelve and Fourteen supply the semidefinite objective, the two matrix constraints, and the weighted least-squares minimizer.",
+          "hypotheses": "The formulation uses finite-dimensional real Hilbert spaces, arbitrary real linear maps, a positive common tolerance, compatible data, and the zero common kernel required by the relaxation. The guarantee applies whenever the relaxation attains its optimum.",
+          "reviewer": "site-review-4eXzq89ut6ROKGL_fa3-bPk9VUxg9lI3nelOQ_Mx9yE",
+          "scope": "This is the separately numbered fourth question. The guarantee concerns exact relaxation outputs for which a minimizing triple exists. The frozen formulation reads the source constant uniformly and makes the choice of optimizer and regularizer arbitrary.",
+          "source_statement": "In Section Five, Question Four asks whether the near-minimal local worst-case error bound also holds for the regularizer selected by the semidefinite relaxation of Theorem Two."
+        },
+        "dependencies": "The source is the first arXiv version, with the question on page fourteen, the common tolerance on page thirteen, and the relaxation and regularizer on pages six and seven. The target imports Mathlib for Euclidean spaces, norms, and linear maps.",
+        "domains": "Arbitrary natural dimensions represent all finite-dimensional real Hilbert spaces up to linear isometry. The data space carries the Euclidean two-norm, and all map coefficients, weights, scalar variables, and radii are real.",
+        "evidence": {
+          "audit_sha256": "8b0fa70015b814b87586f6dfb6a8b79b0f5267f08eb58797d48553c9052b9edb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9457816af082fb30bc7d03f8ec8e5d4984a236bef5e7c4ce23c32a12ef82f6f"
+        },
+        "nonvacuity": "For one-dimensional identity maps, zero data, and unit tolerance, weights one and zero with scalar block zero are an optimal triple. Their regularizer is zero, and the consistency set is the nontrivial interval from minus one to one.",
+        "preparer": "site-publication-b210c978883857f2bf1f16336e8244b53414144e",
+        "reviewer": "site-review-4eXzq89ut6ROKGL_fa3-bPk9VUxg9lI3nelOQ_Mx9yE",
+        "source_sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d",
+        "target_digest": "a49ff41a4ff597b5f7ad926f2a5bdf66e3606e32bebbd3bc20f808ae2b3c44a5"
+      },
       "source": {
         "authors": [
           "Simon Foucart",
@@ -35,7 +59,7 @@
         "revision": "b210c978883857f2bf1f16336e8244b53414144e",
         "sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a49ff41a4ff597b5f7ad926f2a5bdf66e3606e32bebbd3bc20f808ae2b3c44a5"
     }
   }
