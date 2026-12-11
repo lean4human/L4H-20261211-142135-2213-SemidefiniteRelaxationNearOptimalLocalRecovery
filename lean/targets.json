@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142135-2213-SemidefiniteRelaxationNearOptimalLocalRecovery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a single constant $C\\ge 1$ such that, for every instance below and every regularizer $f_{\\tilde c,\\tilde d}$ selected by an optimal solution of the semidefinite program, the following inequality holds?\n\n$$\n\\sup_{f\\in F_y}\\bigl\\|Qf-Qf_{\\tilde c,\\tilde d}\\bigr\\|_Z\n\\le C \\inf_{z\\in Z}\\sup_{f\\in F_y}\\bigl\\|Qf-z\\bigr\\|_Z\n$$",
+          "title": "Does semidefinite relaxation give uniformly near-optimal local recovery?",
+          "value": "Asks for a uniform multiplicative comparison of the actual local worst-case error of the semidefinite relaxation estimate with the best possible local error for the same data."
+        },
+        "zh": {
+          "statement": "是否存在一个统一常数 $C\\ge 1$，使得对下述每个实例，由半定规划任一最优解选出的每个正则解 $f_{\\tilde c,\\tilde d}$ 均满足下列不等式？\n\n$$\n\\sup_{f\\in F_y}\\bigl\\|Qf-Qf_{\\tilde c,\\tilde d}\\bigr\\|_Z\n\\le C \\inf_{z\\in Z}\\sup_{f\\in F_y}\\bigl\\|Qf-z\\bigr\\|_Z\n$$",
+          "title": "半定松弛能否保证局部恢复误差一致近最优？",
+          "value": "询问半定松弛估计在给定数据下的实际局部最坏误差，是否总能由同一数据下的最优局部误差乘以一个统一常数控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Foucart",
+          "Chunyang Liao"
+        ],
+        "locator": "Section Five, Question Four, page fourteen of the first arXiv version. Theorem Two and Equations Twelve and Fourteen are on pages six and seven. Equation Twenty-Five is on page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Foucart and Liao pose the relaxation question. They credit their earlier joint work with N. Veldt for a near-optimality result concerning a suitable regularization parameter.",
+        "revision": "b210c978883857f2bf1f16336e8244b53414144e",
+        "sha256": "6d164c31f4a921aed7b317784420503e6ee873750679691309b867b27748af7d"
+      },
+      "state": "preparing",
+      "target_digest": "a49ff41a4ff597b5f7ad926f2a5bdf66e3606e32bebbd3bc20f808ae2b3c44a5"
+    }
+  }
 }
